@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Shop · Painel</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+  <header class="bg-primary text-white py-4 mb-4">
+    <div class="container">
+      <h1 class="h3 mb-1">Pet Shop · Painel</h1>
+      <p class="mb-0">Gerenciamento de tutores e pets</p>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+
+    <div id="aviso" class="alert d-none" role="alert"></div>
+
+    <!-- TUTORES -->
+    <section class="card shadow-sm mb-4">
+      <div class="card-header py-3">
+        <h2 class="h5 mb-0">Cadastro de tutor</h2>
+      </div>
+
+      <div class="card-body">
+        <form id="form-tutor">
+          <div class="mb-3">
+            <label for="tutor-nome" class="form-label">Nome</label>
+            <input type="text" class="form-control" id="tutor-nome" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="tutor-telefone" class="form-label">Telefone</label>
+            <input type="text" class="form-control" id="tutor-telefone" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="tutor-email" class="form-label">E-mail</label>
+            <input type="email" class="form-control" id="tutor-email" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="tutor-salvar">
+            Salvar tutor
+          </button>
+
+          <button type="button" class="btn btn-secondary d-none" id="tutor-cancelar">
+            Cancelar edição
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card shadow-sm mb-5">
+      <div class="card-header py-3">
+        <h2 class="h5 mb-0">Tutores cadastrados</h2>
+      </div>
+
+      <div class="card-body">
+        <div id="tutores-carregando" class="alert alert-info d-none">
+          Carregando tutores...
+        </div>
+
+        <div id="tutores-erro" class="alert alert-danger d-none"></div>
+
+        <div id="tutores-vazio" class="alert alert-secondary d-none">
+          Nenhum tutor cadastrado.
+        </div>
+
+        <div id="tutores-sucesso" class="alert alert-success d-none"></div>
+
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tutores-linhas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PETS -->
+    <section class="card shadow-sm mb-4">
+      <div class="card-header py-3">
+        <h2 class="h5 mb-0">Cadastro de pet</h2>
+      </div>
+
+      <div class="card-body">
+        <form id="form-pet">
+          <div class="mb-3">
+            <label for="pet-nome" class="form-label">Nome do pet</label>
+            <input type="text" class="form-control" id="pet-nome" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="pet-especie" class="form-label">Espécie</label>
+            <input type="text" class="form-control" id="pet-especie" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="pet-idade" class="form-label">Idade</label>
+            <input type="number" class="form-control" id="pet-idade" min="0" step="1" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="pet-tutor" class="form-label">Tutor responsável</label>
+            <select class="form-select" id="pet-tutor" required>
+              <option value="">Carregando tutores...</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="pet-salvar">
+            Salvar pet
+          </button>
+
+          <button type="button" class="btn btn-secondary d-none" id="pet-cancelar">
+            Cancelar edição
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card shadow-sm">
+      <div class="card-header py-3">
+        <h2 class="h5 mb-0">Pets cadastrados</h2>
+      </div>
+
+      <div class="card-body">
+        <div id="pets-carregando" class="alert alert-info d-none">
+          Carregando pets...
+        </div>
+
+        <div id="pets-erro" class="alert alert-danger d-none"></div>
+
+        <div id="pets-vazio" class="alert alert-secondary d-none">
+          Nenhum pet cadastrado.
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Espécie</th>
+                <th>Idade</th>
+                <th>Tutor</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="pets-linhas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
