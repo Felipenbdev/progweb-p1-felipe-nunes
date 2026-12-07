@@ -1,52 +1,34 @@
-
-const clientes = [];
-let proximoId = 1;
+import { db } from '../db.js';
 
 export function listar() {
-  return clientes;
+  return db.prepare('SELECT * FROM clientes ORDER BY id').all();
 }
 
 export function buscarPorId(id) {
-  return clientes.find(cliente => cliente.id === id);
+  return db.prepare('SELECT * FROM clientes WHERE id = ?').get(id) ?? null;
 }
 
 export function buscarPorCpf(cpf) {
-  return clientes.find(cliente => cliente.cpf === cpf);
+  return db.prepare('SELECT * FROM clientes WHERE cpf = ?').get(cpf) ?? null;
 }
 
-export function criar(dados) {
-  const cliente = {
-    id: proximoId++,
-    ...dados
-  };
-
-  clientes.push(cliente);
-  return cliente;
+export function criar({ nome, cpf, email }) {
+  const resultado = db
+    .prepare('INSERT INTO clientes (nome, cpf, email) VALUES (?, ?, ?)')
+    .run(nome, cpf, email ?? null);
+  return buscarPorId(Number(resultado.lastInsertRowid));
 }
 
 export function atualizar(id, dados) {
-  const indice = clientes.findIndex(cliente => cliente.id === id);
+  const atual = buscarPorId(id);
+  if (!atual) return null;
 
-  if (indice === -1) {
-    return null;
-  }
-
-  clientes[indice] = {
-    ...clientes[indice],
-    ...dados,
-    id
-  };
-
-  return clientes[indice];
+  const novo = { ...atual, ...dados };
+  db.prepare('UPDATE clientes SET nome = ?, cpf = ?, email = ? WHERE id = ?')
+    .run(novo.nome, novo.cpf, novo.email ?? null, id);
+  return buscarPorId(id);
 }
 
 export function remover(id) {
-  const indice = clientes.findIndex(cliente => cliente.id === id);
-
-  if (indice === -1) {
-    return false;
-  }
-
-  clientes.splice(indice, 1);
-  return true;
+  return db.prepare('DELETE FROM clientes WHERE id = ?').run(id).changes > 0;
 }

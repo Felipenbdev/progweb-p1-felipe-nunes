@@ -1,5 +1,6 @@
 
 import * as clienteModel from "../models/clienteModel.js";
+import * as contaModel from "../models/contaModel.js";
 import { erro } from "../utils/erro.js";
 
 export function listarClientes() {
@@ -48,5 +49,10 @@ export function atualizarCliente(id, dados) {
 
 export function removerCliente(id) {
   buscarCliente(id);
+
+  if (contaModel.listarPorCliente(id).length > 0) {
+    throw erro(409, "Cliente possui contas. Remova as contas primeiro.");
+  }
+
   clienteModel.remover(id);
 }
