@@ -1,52 +1,35 @@
-
-const tutores = [];
-let proximoId = 1;
+import { db } from "../db.js";
 
 export function listar() {
-  return tutores;
+  return db.prepare("SELECT id, nome, telefone, email FROM tutores").all();
 }
 
 export function buscarPorId(id) {
-  return tutores.find(tutor => tutor.id === id);
+  return db
+    .prepare("SELECT id, nome, telefone, email FROM tutores WHERE id = ?")
+    .get(id) ?? null;
 }
 
 export function buscarPorEmail(email) {
-  return tutores.find(tutor => tutor.email === email);
+  return db
+    .prepare("SELECT id, nome, telefone, email FROM tutores WHERE email = ?")
+    .get(email) ?? null;
 }
 
 export function criar(dados) {
-  const tutor = {
-    id: proximoId++,
-    ...dados
-  };
-
-  tutores.push(tutor);
-  return tutor;
+  const resultado = db
+    .prepare("INSERT INTO tutores (nome, telefone, email) VALUES (?, ?, ?)")
+    .run(dados.nome, dados.telefone, dados.email);
+  return buscarPorId(Number(resultado.lastInsertRowid));
 }
 
 export function atualizar(id, dados) {
-  const indice = tutores.findIndex(tutor => tutor.id === id);
-
-  if (indice === -1) {
-    return null;
-  }
-
-  tutores[indice] = {
-    ...tutores[indice],
-    ...dados,
-    id
-  };
-
-  return tutores[indice];
+  const resultado = db
+    .prepare("UPDATE tutores SET nome = ?, telefone = ?, email = ? WHERE id = ?")
+    .run(dados.nome, dados.telefone, dados.email, id);
+  return resultado.changes ? buscarPorId(id) : null;
 }
 
 export function remover(id) {
-  const indice = tutores.findIndex(tutor => tutor.id === id);
-
-  if (indice === -1) {
-    return false;
-  }
-
-  tutores.splice(indice, 1);
-  return true;
+  return db.prepare("DELETE FROM tutores WHERE id = ?").run(id).changes > 0;
 }

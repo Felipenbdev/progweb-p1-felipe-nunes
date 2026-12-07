@@ -2,6 +2,7 @@
 import express from "express";
 import cors from "cors";
 import clientesRoutes from "./routes/clientes.js";
+import contasRoutes from "./routes/contas.js";
 import { logger } from "./middleware/logger.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
@@ -21,6 +22,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/clientes", clientesRoutes);
+app.use("/contas", contasRoutes);
 
 app.use(errorHandler);
 

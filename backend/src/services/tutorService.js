@@ -1,5 +1,6 @@
 
 import * as tutorModel from "../models/tutorModel.js";
+import * as petModel from "../models/petModel.js";
 import { erro } from "../utils/erro.js";
 
 export function listarTutores() {
@@ -60,5 +61,10 @@ export function atualizarTutor(id, dados) {
 
 export function removerTutor(id) {
   buscarTutor(id);
+
+  if (petModel.buscarPorTutor(id).length > 0) {
+    throw erro(409, "Tutor possui pets. Remova os pets primeiro.");
+  }
+
   tutorModel.remover(id);
 }
