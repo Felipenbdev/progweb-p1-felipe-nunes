@@ -77,6 +77,7 @@ async function excluirTutor(tutor) {
     await carregarPets();
 
     mostrarAviso('Tutor excluído com sucesso!');
+    document.querySelector('#titulo-tutores').focus();
   } catch (erro) {
     mostrarAviso(erro.message, 'danger');
   }
@@ -180,6 +181,7 @@ async function excluirPet(pet) {
     await petService.remover(pet.id);
     await carregarPets();
     mostrarAviso('Pet excluído com sucesso!');
+    document.querySelector('#titulo-pets').focus();
   } catch (erro) {
     mostrarAviso(erro.message, 'danger');
   }
