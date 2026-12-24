@@ -23,7 +23,7 @@
 
   <main class="container pb-5">
 
-    <div id="aviso" class="alert d-none" role="alert"></div>
+    <div id="aviso" class="alert d-none" role="status" aria-live="polite"></div>
 
     <!-- TUTORES -->
     <section class="card shadow-sm mb-4">
@@ -61,7 +61,7 @@
 
     <section class="card shadow-sm mb-5">
       <div class="card-header py-3">
-        <h2 class="h5 mb-0">Tutores cadastrados</h2>
+        <h2 class="h5 mb-0" id="titulo-tutores" tabindex="-1">Tutores cadastrados</h2>
       </div>
 
       <div class="card-body">
@@ -136,7 +136,7 @@
 
     <section class="card shadow-sm">
       <div class="card-header py-3">
-        <h2 class="h5 mb-0">Pets cadastrados</h2>
+        <h2 class="h5 mb-0" id="titulo-pets" tabindex="-1">Pets cadastrados</h2>
       </div>
 
       <div class="card-body">
